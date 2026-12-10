@@ -24,15 +24,12 @@ SFW = leases[leases$LEASE_NUMB %in% "OCS-A 0517",]
 SRW = leases[leases$LEASE_NUMB %in% "OCS-A 0487",]
 rm(leases)
 
-turbines <- st_read(dsn = "~/Downloads/mygeodata (7)", 
+turbines <- st_read(dsn = "~/Downloads", 
                     layer = "SRW cod y3 turbines")
 path2 <- st_read(dsn = "~/Downloads/SRW_cod2", 
                  layer = "SRW cod2")
-path2$cooLongitude = st_coordinates(path2)[,1]
-path2$Latitude = st_coordinates(path2)[,2]
-
-
-path1 <- st_read(kml_path, driver = "KML")
+path1 <- st_read(dsn = "~/Downloads/SRW_cod1", 
+                 layer = "SRW cod1")
 
 # bathyetry
 bathy = fortify(getNOAA.bathy(-71.4, -70.7, 40.8, 41.3, resolution=1))
@@ -52,6 +49,15 @@ p = ggplot() +
   theme(text = element_text(size=15))
 p
 
+
 p + 
-  geom_point(data = turbines, aes(x=Longitude, y=Latitude)) + 
-  geom_line(data = path2)
+  geom_point(data = turbines, aes(x=Longitude, y=Latitude, color="Turbines")) + 
+  geom_sf(data = path1$geometry, aes(color="Path 1"), linewidth=1) +
+  geom_sf(data = path2$geometry, aes(color="Path 2"), linewidth=1) +
+  coord_sf(xlim = c(-71.35, -70.8), ylim = c(40.88, 41.1)) +
+  labs(color = "Legend") +
+  scale_color_manual(name = "Legend", 
+                     values = c("Turbines" = "black",
+                                "Path 1" = "magenta",
+                                "Path 2" = "green4"))  
+  
