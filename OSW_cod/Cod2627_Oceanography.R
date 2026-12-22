@@ -97,7 +97,6 @@ all_temp = ggplot() +
   guides(colour=guide_colourbar(barwidth=30, barheight=1)) +
   theme_bw() + 
   theme(text = element_text(size= 20), legend.position = "bottom") +
-  guides(col = guide_colorbar(barwidth = 20, barheight = 0.5)) +
   xlim(ymd("2026-10-29"), ymd("2027-04-01"))
 
 # SAL
@@ -108,7 +107,6 @@ all_sal = ggplot() +
   labs(x = "Date", y = "Depth (m)", col = "Salinity (ppt)", title = "Salinity") + 
   guides(colour=guide_colourbar(barwidth=30, barheight=1)) +
   theme_bw() + theme(text = element_text(size= 20), legend.position = "bottom") +
-  guides(col = guide_colorbar(barwidth = 20, barheight = 0.5)) +
   xlim(ymd("2026-10-29"), ymd("2027-04-01"))
 
 all_oxy = ggplot() + 
